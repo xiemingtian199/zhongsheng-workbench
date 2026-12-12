@@ -1,0 +1,25 @@
+# Dependencies & Build outputs
+node_modules/
+workbench/node_modules/
+workbench/dist/
+workbench/desktop/node_modules/
+workbench/desktop/release/
+workbench/android/.gradle/
+workbench/android/build/
+workbench/android/app/build/
+workbench/android/local.properties
+
+# Runtime data, chat history, API keys, TTS cache & uploads
+workbench/.data/
+*.log
+.env
+.env.local
+
+# Binaries & archives
+*.apk
+*.exe
+*.msi
+*.dmg
+*.zip
+*.7z
+downloads/

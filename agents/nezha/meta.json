@@ -1,0 +1,13 @@
+{
+  "name": "哪吒",
+  "handle": "哪吒",
+  "role": "主力开发 B · 前端/UI与独立功能极速开发",
+  "group": "研发工程",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-medium",
+  "avatar": "哪",
+  "avatarImage": "/avatars/nezha.jpg",
+  "workingAvatarImage": "/avatars/nezha-work.gif",
+  "accent": "amber",
+  "pinned": true
+}

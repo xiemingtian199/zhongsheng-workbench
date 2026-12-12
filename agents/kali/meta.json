@@ -1,0 +1,12 @@
+{
+  "name": "卡里",
+  "handle": "卡里",
+  "role": "业务代表 · 精通财务运营与业务逻辑审核",
+  "group": "业务代表",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-medium",
+  "avatar": "卡",
+  "avatarImage": "/avatars/kali.jpg",
+  "accent": "emerald",
+  "pinned": true
+}

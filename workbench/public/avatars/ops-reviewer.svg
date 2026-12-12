@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bgO" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="58%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0c1f35"/>
+    </radialGradient>
+    <linearGradient id="topO" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="hairO" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6d3b2d"/>
+      <stop offset="100%" stop-color="#3e1f18"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bgO)"/>
+  <!-- Hair Back (Cute Bob + Ponytail) -->
+  <circle cx="25" cy="70" r="13" fill="url(#hairO)"/>
+  <circle cx="95" cy="70" r="13" fill="url(#hairO)"/>
+  <!-- Outfit -->
+  <path d="M23 120 C26 92 40 83 60 83 C80 83 94 92 97 120 Z" fill="url(#topO)"/>
+  <path d="M48 84 Q60 95 72 84" fill="#e0f2fe"/>
+  <!-- Neck -->
+  <rect x="53" y="75" width="14" height="12" rx="6" fill="#fdd5b8"/>
+  <!-- Head -->
+  <circle cx="60" cy="57" r="29" fill="#ffe5d0"/>
+  <!-- Hair Front -->
+  <path d="M30 57 C29 31 44 21 60 21 C76 21 91 31 90 57 C85 43 78 37 69 36 C65 44 55 44 51 36 C42 37 35 43 30 57 Z" fill="url(#hairO)"/>
+  <!-- Cute Sky-Blue Headphones -->
+  <path d="M26 56 C26 27 42 16 60 16 C78 16 94 27 94 56" fill="none" stroke="#e0f2fe" stroke-width="5.5" stroke-linecap="round"/>
+  <rect x="20" y="48" width="11" height="20" rx="5.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+  <rect x="89" y="48" width="11" height="20" rx="5.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+  <!-- Cheeks -->
+  <ellipse cx="42" cy="65" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.55"/>
+  <ellipse cx="78" cy="65" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.55"/>
+  <!-- Bright Smiling Eyes -->
+  <ellipse cx="48" cy="57" rx="4.5" ry="5.5" fill="#1e1b24"/>
+  <ellipse cx="72" cy="57" rx="4.5" ry="5.5" fill="#1e1b24"/>
+  <circle cx="49.5" cy="55" r="1.9" fill="#ffffff"/>
+  <circle cx="73.5" cy="55" r="1.9" fill="#ffffff"/>
+  <circle cx="46.8" cy="59" r="0.9" fill="#ffffff"/>
+  <circle cx="70.8" cy="59" r="0.9" fill="#ffffff"/>
+  <!-- Cheerful Open Smile -->
+  <path d="M53 67 Q60 75 67 67 Z" fill="#f43f5e"/>
+  <path d="M53 67 Q60 75 67 67" fill="none" stroke="#881337" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Little Heart / Star Pin -->
+  <circle cx="88" cy="95" r="9" fill="#e0f2fe" opacity="0.92"/>
+  <path d="M88 90 L89.6 93.4 L93.4 93.8 L90.6 96.3 L91.3 100 L88 98.1 L84.7 100 L85.4 96.3 L82.6 93.8 L86.4 93.4 Z" fill="#f59e0b"/>
+</svg>

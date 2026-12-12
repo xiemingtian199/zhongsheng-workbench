@@ -1,0 +1,13 @@
+{
+  "name": "小黑",
+  "handle": "小黑",
+  "role": "替补开发 · 无限/哪吒机动改代码与快速修补",
+  "group": "研发工程",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-medium",
+  "avatar": "黑",
+  "avatarImage": "/avatars/xiaohei.jpg",
+  "workingAvatarImage": "/avatars/xiaohei-work.gif",
+  "accent": "emerald",
+  "pinned": true
+}

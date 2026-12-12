@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>服务器地址 · 众生之门</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #141820;
+      color: #e6edf7;
+      font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+      padding: 20px;
+      user-select: none;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(47, 107, 255, 0.16);
+      color: #8ab4ff;
+      border: 1px solid rgba(47, 107, 255, 0.3);
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .env-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fcd34d;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .env-banner.show { display: block; }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #1b212c;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .tab-btn {
+      background: transparent;
+      color: #93a1b5;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #2f6bff;
+      color: #fff;
+    }
+    .panel {
+      background: #1b212c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .preset-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #141820;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .preset-item:hover {
+      border-color: rgba(47, 107, 255, 0.45);
+    }
+    .preset-item.selected {
+      border-color: #2f6bff;
+      background: rgba(47, 107, 255, 0.12);
+    }
+    .preset-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #e6edf7;
+    }
+    .preset-url {
+      font-size: 12px;
+      color: #93a1b5;
+      font-family: Consolas, monospace;
+      margin-top: 2px;
+    }
+    .order-tag {
+      font-size: 11px;
+      color: #93a1b5;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    input[type="text"] {
+      flex: 1;
+      background: #141820;
+      color: #e6edf7;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: Consolas, "Microsoft YaHei UI", monospace;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #2f6bff;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary {
+      background: #252d3b;
+      color: #d8e1ee;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #303b4d; }
+    .btn-primary {
+      background: #2f6bff;
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: #2458d6; }
+    .test-result {
+      min-height: 20px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #93a1b5;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .test-result.ok { color: #34d399; }
+    .test-result.err { color: #f87171; }
+    .footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">服务器地址</div>
+    <div class="badge" id="currentBadge">读取中…</div>
+  </div>
+
+  <div class="env-banner" id="envBanner"></div>
+
+  <div class="mode-tabs">
+    <button type="button" class="tab-btn active" id="tabAuto">自动探测</button>
+    <button type="button" class="tab-btn" id="tabManual">指定地址</button>
+  </div>
+
+  <div class="panel" id="panelAuto">
+    <div class="preset-list" id="autoList"></div>
+  </div>
+
+  <div class="panel hidden" id="panelManual">
+    <div class="preset-list" id="manualList"></div>
+    <div class="input-row">
+      <input type="text" id="urlInput" placeholder="http://10.0.0.2:3847" autocomplete="off" />
+      <button type="button" class="btn btn-secondary" id="testBtn">测速</button>
+    </div>
+    <div class="test-result" id="testResult"></div>
+  </div>
+
+  <div class="footer">
+    <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+    <button type="button" class="btn btn-primary" id="saveBtn">保存并连接</button>
+  </div>
+
+  <script>
+    const tabAuto = document.getElementById('tabAuto');
+    const tabManual = document.getElementById('tabManual');
+    const panelAuto = document.getElementById('panelAuto');
+    const panelManual = document.getElementById('panelManual');
+    const autoList = document.getElementById('autoList');
+    const manualList = document.getElementById('manualList');
+    const urlInput = document.getElementById('urlInput');
+    const testBtn = document.getElementById('testBtn');
+    const testResult = document.getElementById('testResult');
+    const saveBtn = document.getElementById('saveBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const currentBadge = document.getElementById('currentBadge');
+    const envBanner = document.getElementById('envBanner');
+
+    let state = null;
+    let selectedMode = 'auto';
+
+    function setMode(mode) {
+      selectedMode = mode === 'manual' ? 'manual' : 'auto';
+      tabAuto.classList.toggle('active', selectedMode === 'auto');
+      tabManual.classList.toggle('active', selectedMode === 'manual');
+      panelAuto.classList.toggle('hidden', selectedMode !== 'auto');
+      panelManual.classList.toggle('hidden', selectedMode !== 'manual');
+    }
+
+    function renderManualSelection() {
+      const currentVal = urlInput.value.trim();
+      manualList.querySelectorAll('.preset-item').forEach((el) => {
+        el.classList.toggle('selected', el.dataset.url === currentVal);
+      });
+    }
+
+    function renderLists() {
+      if (!state) return;
+      autoList.innerHTML = '';
+      state.presets.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'preset-item';
+        div.style.cursor = 'default';
+        div.innerHTML = `
+          <div>
+            <div class="preset-name">${p.label}</div>
+            <div class="preset-url">${p.url}</div>
+          </div>
+          <span class="order-tag">优先 ${idx + 1}</span>
+        `;
+        autoList.appendChild(div);
+      });
+
+      manualList.innerHTML = '';
+      const items = [
+        ...state.presets,
+        ...(state.config.customUrls || []).map((u) => ({ label: '历史地址', url: u })),
+      ];
+      items.forEach((p) => {
+        const div = document.createElement('div');
+        div.className = 'preset-item';
+        div.dataset.url = p.url;
+        div.innerHTML = `
+          <div>
+            <div class="preset-name">${p.label}</div>
+            <div class="preset-url">${p.url}</div>
+          </div>
+        `;
+        div.addEventListener('click', () => {
+          urlInput.value = p.url;
+          testResult.textContent = '';
+          testResult.className = 'test-result';
+          renderManualSelection();
+        });
+        manualList.appendChild(div);
+      });
+      renderManualSelection();
+    }
+
+    async function init() {
+      state = await window.zhongshengDesktop.getServerState();
+      currentBadge.textContent = state.activeLabel || '未连接';
+      if (state.envUrl) {
+        envBanner.textContent = `当前由环境变量 ZHONGSHENG_URL 锁定：${state.envUrl}`;
+        envBanner.classList.add('show');
+      }
+      urlInput.value = state.config.manualUrl || state.activeUrl || state.presets[2].url;
+      setMode(state.config.mode);
+      renderLists();
+    }
+
+    tabAuto.addEventListener('click', () => setMode('auto'));
+    tabManual.addEventListener('click', () => setMode('manual'));
+    urlInput.addEventListener('input', renderManualSelection);
+
+    testBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      if (!url) {
+        testResult.className = 'test-result err';
+        testResult.textContent = '请输入服务器地址';
+        return;
+      }
+      testBtn.disabled = true;
+      testResult.className = 'test-result';
+      testResult.textContent = '正在探测…';
+      try {
+        const res = await window.zhongshengDesktop.testServerUrl(url);
+        if (res.ok) {
+          urlInput.value = res.url;
+          renderManualSelection();
+          testResult.className = 'test-result ok';
+          testResult.textContent = `已连通 · ${res.latencyMs}ms`;
+        } else {
+          testResult.className = 'test-result err';
+          testResult.textContent = `无法连接：${res.error || '未知错误'}`;
+        }
+      } finally {
+        testBtn.disabled = false;
+      }
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      if (selectedMode === 'manual' && !urlInput.value.trim()) {
+        testResult.className = 'test-result err';
+        testResult.textContent = '请输入或选择一个服务器地址';
+        return;
+      }
+      saveBtn.disabled = true;
+      try {
+        const res = await window.zhongshengDesktop.saveServerConfig({
+          mode: selectedMode,
+          manualUrl: selectedMode === 'manual' ? urlInput.value.trim() : state?.config?.manualUrl || '',
+        });
+        if (!res.ok) {
+          testResult.className = 'test-result err';
+          testResult.textContent = res.error || '保存失败';
+          return;
+        }
+        window.zhongshengDesktop.closeSettingsWindow();
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      window.zhongshengDesktop.closeSettingsWindow();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.zhongshengDesktop.closeSettingsWindow();
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

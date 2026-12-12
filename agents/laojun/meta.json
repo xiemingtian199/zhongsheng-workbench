@@ -1,0 +1,13 @@
+{
+  "name": "老君",
+  "handle": "老君",
+  "role": "众生之门架构师 · 平台功能与协作底座维护",
+  "group": "平台维护",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-medium",
+  "avatar": "君",
+  "avatarImage": "/avatars/laojun.jpg",
+  "workingAvatarImage": "/avatars/laojun-work.gif",
+  "accent": "violet",
+  "pinned": true
+}

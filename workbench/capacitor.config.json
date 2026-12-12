@@ -1,0 +1,21 @@
+{
+  "appId": "com.shanxin.zhongsheng",
+  "appName": "众生之门",
+  "webDir": "mobile-shell",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": [
+      "192.168.*.*",
+      "10.*.*.*",
+      "100.*.*.*",
+      "127.0.0.1",
+      "localhost",
+      "*.ts.net"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#141820"
+  }
+}

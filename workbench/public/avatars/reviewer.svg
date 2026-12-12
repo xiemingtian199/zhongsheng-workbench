@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bgR" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="58%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#321a09"/>
+    </radialGradient>
+    <linearGradient id="coatR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="beretR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bgR)"/>
+  <circle cx="24" cy="24" r="14" fill="#fde68a" opacity="0.2"/>
+  <!-- Detective Cape / Coat -->
+  <path d="M22 120 C24 91 38 82 60 82 C82 82 96 91 98 120 Z" fill="url(#coatR)"/>
+  <path d="M46 84 L60 98 L74 84" fill="#fef3c7"/>
+  <path d="M60 94 L56 112 L64 112 Z" fill="#dc2626"/>
+  <!-- Neck -->
+  <rect x="53" y="75" width="14" height="12" rx="6" fill="#fdd5b8"/>
+  <!-- Ears -->
+  <circle cx="29" cy="60" r="7" fill="#fdd5b8"/>
+  <circle cx="91" cy="60" r="7" fill="#fdd5b8"/>
+  <!-- Head -->
+  <circle cx="60" cy="58" r="29" fill="#ffe3cc"/>
+  <!-- Hair -->
+  <path d="M30 56 C30 34 45 25 60 25 C75 25 90 34 90 56 C84 44 76 38 66 39 C60 44 50 43 44 39 C37 42 33 48 30 56 Z" fill="#5b3420"/>
+  <!-- Cute Detective Beret -->
+  <ellipse cx="62" cy="27" rx="31" ry="12" transform="rotate(-7 62 27)" fill="url(#beretR)" stroke="#92400e" stroke-width="1.8"/>
+  <circle cx="63" cy="14" r="3.5" fill="#92400e"/>
+  <!-- Cheeks -->
+  <ellipse cx="42" cy="66" rx="5.2" ry="3" fill="#ff8fa3" opacity="0.55"/>
+  <ellipse cx="78" cy="66" rx="5.2" ry="3" fill="#ff8fa3" opacity="0.55"/>
+  <!-- Sharp Cute Eyes -->
+  <ellipse cx="48" cy="58" rx="4.4" ry="5.4" fill="#231915"/>
+  <ellipse cx="72" cy="58" rx="4.4" ry="5.4" fill="#231915"/>
+  <circle cx="49.5" cy="56" r="1.8" fill="#ffffff"/>
+  <circle cx="73.5" cy="56" r="1.8" fill="#ffffff"/>
+  <!-- Confident Smirk -->
+  <path d="M54 69 Q60 74 66 68" fill="none" stroke="#8a4437" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Cute Magnifying Glass -->
+  <line x1="94" y1="96" x2="104" y2="106" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="88" cy="90" r="10" fill="rgba(255,255,255,0.35)" stroke="#fef3c7" stroke-width="3"/>
+  <path d="M84 86 Q88 83 91 86" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

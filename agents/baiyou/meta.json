@@ -1,0 +1,13 @@
+{
+  "name": "白游",
+  "handle": "白游",
+  "role": "总负责人 · 任务拆解与调度",
+  "group": "核心总控",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-low",
+  "avatar": "白",
+  "avatarImage": "/avatars/baiyou.jpg",
+  "workingAvatarImage": "/avatars/baiyou-work.png",
+  "accent": "sky",
+  "pinned": true
+}

@@ -1,0 +1,13 @@
+{
+  "name": "虚淮",
+  "handle": "虚淮",
+  "role": "候补测试 · 严审兜底与机动实测",
+  "group": "质量测试",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-medium",
+  "avatar": "虚",
+  "avatarImage": "/avatars/xuhuai.jpg?v=2",
+  "workingAvatarImage": "/avatars/xuhuai-work.gif",
+  "accent": "cyan",
+  "pinned": true
+}

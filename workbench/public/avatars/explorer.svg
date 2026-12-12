@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="bgE" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="58%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#1e1038"/>
+    </radialGradient>
+    <linearGradient id="jacketE" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bgE)"/>
+  <circle cx="95" cy="24" r="3" fill="#fef08a"/>
+  <circle cx="24" cy="30" r="2.2" fill="#e9d5ff"/>
+  <!-- Jacket -->
+  <path d="M22 120 C24 91 38 82 60 82 C82 82 96 91 98 120 Z" fill="url(#jacketE)"/>
+  <path d="M46 84 Q60 97 74 84" fill="#f3e8ff"/>
+  <!-- Neck -->
+  <rect x="53" y="75" width="14" height="12" rx="6" fill="#fdd5b8"/>
+  <!-- Ears -->
+  <circle cx="29" cy="59" r="7" fill="#fdd5b8"/>
+  <circle cx="91" cy="59" r="7" fill="#fdd5b8"/>
+  <!-- Head -->
+  <circle cx="60" cy="57" r="29" fill="#ffe3cc"/>
+  <!-- Cute Spiky/Fluffy Hair -->
+  <path d="M29 56 C28 31 44 20 60 20 C76 20 92 31 91 56 C86 43 79 36 70 36 C65 44 55 43 49 35 C41 40 34 45 29 56 Z" fill="#2e1f47"/>
+  <!-- Little Antenna / Star Sparkle -->
+  <path d="M60 20 Q64 9 72 12" fill="none" stroke="#2e1f47" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="74" cy="12" r="4" fill="#fde047"/>
+  <!-- Cheeks -->
+  <ellipse cx="42" cy="65" rx="5.2" ry="3" fill="#f472b6" opacity="0.55"/>
+  <ellipse cx="78" cy="65" rx="5.2" ry="3" fill="#f472b6" opacity="0.55"/>
+  <!-- Sparkling Eyes -->
+  <ellipse cx="48" cy="57" rx="4.5" ry="5.5" fill="#1e1b24"/>
+  <ellipse cx="72" cy="57" rx="4.5" ry="5.5" fill="#1e1b24"/>
+  <circle cx="49.5" cy="55" r="1.9" fill="#ffffff"/>
+  <circle cx="73.5" cy="55" r="1.9" fill="#ffffff"/>
+  <!-- Curious Smile -->
+  <path d="M54 68 Q60 73 66 68" fill="none" stroke="#8a4437" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Compass Badge -->
+  <circle cx="89" cy="94" r="9.5" fill="#1e1038" stroke="#e9d5ff" stroke-width="2"/>
+  <polygon points="89,87 92,94 89,101 86,94" fill="#fde047"/>
+</svg>

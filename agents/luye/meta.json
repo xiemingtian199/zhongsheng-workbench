@@ -1,0 +1,13 @@
+{
+  "name": "鹿野",
+  "handle": "鹿野",
+  "role": "测试验收 · 追毫细节与浏览器实测",
+  "group": "质量测试",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-medium",
+  "avatar": "鹿",
+  "avatarImage": "/avatars/luye.jpg",
+  "workingAvatarImage": "/avatars/luye-work.gif",
+  "accent": "amber",
+  "pinned": true
+}

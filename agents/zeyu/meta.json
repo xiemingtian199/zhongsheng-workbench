@@ -1,0 +1,13 @@
+{
+  "name": "泽宇",
+  "handle": "泽宇",
+  "role": "主力测试 B · 鹿野搭档与极速回归实测",
+  "group": "质量测试",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-medium",
+  "avatar": "泽",
+  "avatarImage": "/avatars/zeyu.jpg",
+  "workingAvatarImage": "/avatars/zeyu-work.gif?v=2",
+  "accent": "sky",
+  "pinned": true
+}

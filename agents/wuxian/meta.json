@@ -1,0 +1,13 @@
+{
+  "name": "无限",
+  "handle": "无限",
+  "role": "主力开发 · 全栈最强执行者",
+  "group": "研发工程",
+  "defaultEngine": "agy",
+  "defaultModel": "gemini-4-neon-medium",
+  "avatar": "无",
+  "avatarImage": "/avatars/wuxian.jpg",
+  "workingAvatarImage": "/avatars/wuxian-work.gif",
+  "accent": "emerald",
+  "pinned": true
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>众生之门 · 等待服务连接</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #141820;
+      color: #e6edf7;
+      font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .card {
+      width: 440px;
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: #1b212c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      margin: 0 auto 18px;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .status {
+      font-size: 13px;
+      color: #93a1b5;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .target-tag {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #8ab4ff;
+      background: rgba(47, 107, 255, 0.12);
+      border: 1px solid rgba(47, 107, 255, 0.25);
+      border-radius: 8px;
+      padding: 4px 10px;
+      margin-bottom: 22px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      margin-right: 6px;
+      vertical-align: middle;
+      animation: pulse 1.4s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: #2f6bff;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #2458d6; }
+    .btn-secondary {
+      background: #252d3b;
+      color: #d8e1ee;
+    }
+    .btn-secondary:hover { background: #303b4d; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="./assets/icon.png" alt="众生之门" />
+    <h1>正在连接众生之门</h1>
+    <div class="status" id="status">
+      <span class="dot"></span>等待服务就绪，连通后将自动进入…
+    </div>
+    <div class="target-tag" id="targetTag"></div>
+    <div class="actions">
+      <button id="retryBtn" class="btn-primary" type="button">立即重连</button>
+      <button id="settingsBtn" class="btn-secondary" type="button">切换地址</button>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const target = params.get('target') || 'http://127.0.0.1:3847';
+    const mode = params.get('mode') || 'auto';
+    const statusEl = document.getElementById('status');
+    const targetTag = document.getElementById('targetTag');
+
+    targetTag.textContent = mode === 'auto' ? '自动探测：本机 / 局域网 / EasyTier' : target;
+
+    let retrying = false;
+    async function triggerRetry() {
+      if (retrying) return;
+      retrying = true;
+      try {
+        if (window.zhongshengDesktop && window.zhongshengDesktop.retryConnect) {
+          await window.zhongshengDesktop.retryConnect();
+        }
+      } finally {
+        retrying = false;
+      }
+    }
+
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      statusEl.innerHTML = '<span class="dot"></span>正在重新探测并连接…';
+      triggerRetry();
+    });
+
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      if (window.zhongshengDesktop && window.zhongshengDesktop.openServerSettings) {
+        window.zhongshengDesktop.openServerSettings();
+      }
+    });
+
+    setInterval(triggerRetry, 3000);
+  </script>
+</body>
+</html>
